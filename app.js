@@ -222,6 +222,10 @@ function shareOnWhatsApp() {
     appUrl
   ].join("\n");
 
+  const whatsappUrl = "https://wa.me" + encodeURIComponent(message);
+  window.open(whatsappUrl, "_blank", "noopener");
+}
+
   const whatsappUrl = `https://whatsapp.com{encodeURIComponent(message)}`;
   window.open(whatsappUrl, "_blank", "noopener");
 }
