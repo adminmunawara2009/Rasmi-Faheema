@@ -1,4 +1,4 @@
-const CACHE_NAME = "rasmi-faheema-v4";
+const CACHE_NAME = "rasmi-faheema-v7";
 const ASSETS_TO_CACHE = [
   "./",
   "./index.html",
