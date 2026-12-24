@@ -1,0 +1,311 @@
+:root {
+  --sage: #6b8e7b;
+  --sage-dark: #547362;
+  --sage-light: #eef4f0;
+  --gold: #d99b38;
+  --gold-light: #fdf6ea;
+  --cream: #fcfaf5;
+  --text: #2c3531;
+  --border: #dce4df;
+}
+
+* {
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(180deg, var(--sage-light) 0%, var(--cream) 100%);
+  color: var(--text);
+  padding: 16px;
+}
+
+.container {
+  max-width: 480px;
+  margin: 0 auto;
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 26px 20px;
+  box-shadow: 0 10px 28px rgba(44, 53, 49, 0.08);
+  border-top: 6px solid var(--sage);
+}
+
+.hosts {
+  text-align: center;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: #555;
+  margin-bottom: 6px;
+}
+
+h1 {
+  text-align: center;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2.1rem;
+  margin: 6px 0;
+  color: var(--sage);
+}
+
+.subtitle {
+  text-align: center;
+  font-size: 0.9rem;
+  color: #666;
+  margin-bottom: 20px;
+}
+
+.countdown {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.time-box {
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-bottom: 3px solid var(--gold);
+  border-radius: 10px;
+  padding: 10px 4px;
+  text-align: center;
+}
+
+.time-box span {
+  display: block;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--sage-dark);
+  line-height: 1.2;
+}
+
+.time-box small {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #666;
+}
+
+.countdown-live {
+  grid-column: 1 / -1;
+  background: var(--sage-light);
+  color: var(--sage-dark);
+  font-weight: 700;
+  padding: 12px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.event-card {
+  background: var(--sage-light);
+  border-left: 4px solid var(--sage);
+  padding: 12px 14px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  font-size: 0.9rem;
+}
+
+.event-card.reception {
+  background: var(--gold-light);
+  border-left-color: var(--gold);
+}
+
+.event-title {
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.event-venue {
+  color: #444;
+  margin-bottom: 6px;
+}
+
+.card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.map-link {
+  display: inline-block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--sage-dark);
+  text-decoration: none;
+}
+
+.map-link.gold-text {
+  color: #b07619;
+}
+
+.cal-btn {
+  width: auto;
+  margin-top: 0;
+  padding: 6px 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border-radius: 8px;
+  background: var(--sage);
+  color: #ffffff;
+}
+
+.cal-btn:hover {
+  background: var(--sage-dark);
+}
+
+.cal-btn.gold-btn {
+  background: var(--gold);
+}
+
+.cal-btn.gold-btn:hover {
+  background: #b87e22;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  margin: 16px 0 6px;
+  font-size: 0.92rem;
+}
+
+input[type="text"],
+input[type="number"],
+textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 1rem;
+  background: #fafafa;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--sage);
+  background: #ffffff;
+}
+
+.checkbox-group label {
+  font-weight: 400;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #f9fbf9;
+  padding: 11px 12px;
+  border-radius: 10px;
+  margin: 8px 0;
+  border: 1px solid var(--border);
+  cursor: pointer;
+}
+
+input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--sage);
+}
+
+button[type="submit"] {
+  width: 100%;
+  padding: 14px;
+  margin-top: 22px;
+  background: var(--sage);
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+button[type="submit"]:hover {
+  background: var(--sage-dark);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+#status {
+  text-align: center;
+  margin-top: 14px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--sage-dark);
+}
+
+/* Live Wishes Wall */
+.wishes-section {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.wishes-section h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.35rem;
+  color: var(--sage);
+  text-align: center;
+  margin: 0 0 14px;
+}
+
+.wishes-wall {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 340px;
+  overflow-y: auto;
+}
+
+.wish-card {
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--gold);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+.wish-author {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--sage-dark);
+  margin-bottom: 4px;
+}
+
+.wish-text {
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: #3a4440;
+  white-space: pre-line;
+}
+
+.wishes-loading {
+  text-align: center;
+  font-size: 0.88rem;
+  color: #777;
+  padding: 10px;
+}
+.whatsapp-btn {
+  width: 100%;
+  padding: 13px;
+  margin-top: 14px;
+  background: #25d366;
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  font-size: 0.98rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.whatsapp-btn:hover {
+  background: #1ebe5d;
+}
+

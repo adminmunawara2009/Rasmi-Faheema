@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#6b8e7b" />
+  <title>Rasmi & Faheema — Wedding & Reception</title>
+
+  <!-- Standard Favicon & PWA Manifest -->
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="manifest" href="manifest.json" />
+
+  <!-- iOS Safari Home Screen & Web App Support -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Rasmi & Faheema" />
+  <link id="apple-touch-icon" rel="apple-touch-icon" sizes="180x180" href="" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="hosts">Mr. Mohamed Thaiyoub & Mrs. Munawara Begum<br>cordially invite you to celebrate</div>
+    <h1>Rasmi & Faheema</h1>
+    <div class="subtitle">Confirm your presence & share your blessings</div>
+
+    <!-- Live Countdown -->
+    <div id="countdown" class="countdown" aria-label="Wedding Countdown">
+      <div class="time-box"><span id="days">--</span><small>Days</small></div>
+      <div class="time-box"><span id="hours">--</span><small>Hours</small></div>
+      <div class="time-box"><span id="minutes">--</span><small>Mins</small></div>
+      <div class="time-box"><span id="seconds">--</span><small>Secs</small></div>
+    </div>
+
+    <!-- Event Cards -->
+    <div class="event-card">
+      <div class="event-title">Wedding — Sun, Jan 10, 2027 • 11:30 AM</div>
+      <div class="event-venue">P.L.A Alamelu Mahal, Thanjavur Bypass Road, Thanjavur</div>
+      <div class="card-actions">
+        <a class="map-link" href="https://google.com" target="_blank" rel="noopener">View on Google Maps →</a>
+        <button type="button" class="cal-btn" onclick="downloadICS('wedding')">+ Add to Calendar</button>
+      </div>
+    </div>
+
+    <div class="event-card reception">
+      <div class="event-title">Reception — Tue, Jan 12, 2027 • 12:00 PM</div>
+      <div class="event-venue">Geo Palace Marriage Hall, Pudukkottai</div>
+      <div class="card-actions">
+        <a class="map-link gold-text" href="https://google.com" target="_blank" rel="noopener">View on Google Maps →</a>
+        <button type="button" class="cal-btn gold-btn" onclick="downloadICS('reception')">+ Add to Calendar</button>
+      </div>
+    </div>
+
+    <!-- RSVP Form -->
+    <form id="rsvpForm">
+      <label for="guestName">Guest Name *</label>
+      <input type="text" id="guestName" placeholder="Enter your full name" required />
+
+      <label>Events Attending *</label>
+      <div class="checkbox-group">
+        <label>
+          <input type="checkbox" name="event" value="Wedding (Jan 10 - Thanjavur)" />
+          <span>Wedding (Jan 10, Thanjavur)</span>
+        </label>
+        <label>
+          <input type="checkbox" name="event" value="Reception (Jan 12 - Pudukkottai)" />
+          <span>Reception (Jan 12, Pudukkottai)</span>
+        </label>
+      </div>
+
+      <label for="totalGuests">Total Guests *</label>
+      <input type="number" id="totalGuests" min="1" max="20" value="1" required />
+
+      <label for="wishes">Wishes for the Couple</label>
+      <textarea id="wishes" rows="3" placeholder="Write your blessings or message..."></textarea>
+
+      <button type="submit" id="submitBtn">Submit RSVP & Wishes</button>
+      <div id="status" role="status"></div>
+          <button type="button" class="whatsapp-btn" onclick="shareOnWhatsApp()">
+      Share Invitation on WhatsApp
+    </button>
+
+    </form>
+
+    <!-- Live Wishes Wall -->
+    <div class="wishes-section">
+      <h2>Blessings & Wishes</h2>
+      <div id="wishesWall" class="wishes-wall">
+        <div class="wishes-loading">Loading wishes...</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

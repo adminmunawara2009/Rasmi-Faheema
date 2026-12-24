@@ -1,0 +1,15 @@
+<svg xmlns="http://w3.org" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#6b8e7b" />
+  <rect x="28" y="28" width="456" height="456" rx="88" fill="none" stroke="#eef4f0" stroke-width="4" stroke-opacity="0.6" />
+  <rect x="40" y="40" width="432" height="432" rx="76" fill="none" stroke="#d99b38" stroke-width="2.5" stroke-opacity="0.85" />
+  <path d="M256 64 C244 82, 244 98, 256 112 C268 98, 268 82, 256 64 Z" fill="#eef4f0" opacity="0.8" />
+  <path d="M232 76 C216 86, 212 100, 224 114 C236 106, 240 90, 232 76 Z" fill="#d99b38" opacity="0.85" />
+  <path d="M280 76 C296 86, 300 100, 288 114 C276 106, 272 90, 280 76 Z" fill="#d99b38" opacity="0.85" />
+  <path d="M256 448 C244 430, 244 414, 256 400 C268 414, 268 430, 256 448 Z" fill="#eef4f0" opacity="0.8" />
+  <path d="M232 436 C216 426, 212 412, 224 398 C236 406, 240 422, 232 436 Z" fill="#d99b38" opacity="0.85" />
+  <path d="M280 436 C296 426, 300 412, 288 398 C276 406, 272 422, 280 436 Z" fill="#d99b38" opacity="0.85" />
+  <text x="152" y="295" font-family="Georgia, 'Times New Roman', serif" font-size="132" font-weight="bold" fill="#ffffff" text-anchor="middle">R</text>
+  <text x="256" y="285" font-family="Georgia, 'Times New Roman', serif" font-size="78" font-style="italic" fill="#f7d08a" text-anchor="middle">&amp;</text>
+  <text x="360" y="295" font-family="Georgia, 'Times New Roman', serif" font-size="132" font-weight="bold" fill="#ffffff" text-anchor="middle">F</text>
+  <text x="256" y="362" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="24" letter-spacing="4" fill="#eef4f0" text-anchor="middle">JAN 2027</text>
+</svg>
