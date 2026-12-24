@@ -1,5 +1,4 @@
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwEi_H1cNM4ETfwtAVD4lLtfVW1qNejh9_oHleUT9hWyt1NYhwIYwgonqHVPrkQhYGn/exec";
-
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwEi_H1cNM4ETfwtAVD4lLtfVW1qNejh9_oHleUT9hWyt1NYhwIYwgonqHVPrkQhYGn/exec"
 // Auto-generate 180x180 PNG Apple Touch Icon from icon.svg for iOS Safari
 (function generateAppleTouchIcon() {
   const img = new Image();
