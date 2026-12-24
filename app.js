@@ -222,9 +222,10 @@ function shareOnWhatsApp() {
     appUrl
   ].join("\n");
 
-    const baseUrl = ["https:/", "https://whatsapp.com", "send?text="].join("/");
+  const baseUrl = ["https:/", "https://whatsapp.com", "send?text="].join("/");
   const whatsappUrl = baseUrl + encodeURIComponent(message);
   window.open(whatsappUrl, "_blank", "noopener");
+}
 
 
 
