@@ -24,7 +24,7 @@ if ("serviceWorker" in navigator) {
   });
 }
 
-// Fetch and render Wishes Wall from Google Sheet
+/* Fetch and render Wishes Wall from Google Sheet
 async function loadWishes() {
   const wall = document.getElementById("wishesWall");
   if (!wall) return;
@@ -60,7 +60,7 @@ async function loadWishes() {
   }
 }
 
-//window.addEventListener("DOMContentLoaded", loadWishes);
+//window.addEventListener("DOMContentLoaded", loadWishes);*/
 
 // Handle RSVP form submission
 document.getElementById("rsvpForm").addEventListener("submit", async function (e) {
