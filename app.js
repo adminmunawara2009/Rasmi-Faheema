@@ -60,7 +60,7 @@ async function loadWishes() {
   }
 }
 
-window.addEventListener("DOMContentLoaded", loadWishes);
+//window.addEventListener("DOMContentLoaded", loadWishes);
 
 // Handle RSVP form submission
 document.getElementById("rsvpForm").addEventListener("submit", async function (e) {
