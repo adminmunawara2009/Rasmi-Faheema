@@ -90,7 +90,7 @@ document.getElementById("rsvpForm").addEventListener("submit", async function (e
     status.textContent = "Network error. Please check your connection and try again.";
   } finally {
     btn.disabled = false;
-    btn.textContent = "Submit RSVP";
+    btn.textContent = "Submit";
   }
 });
 
