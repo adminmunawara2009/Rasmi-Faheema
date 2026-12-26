@@ -56,7 +56,7 @@ document.getElementById("rsvpForm").addEventListener("submit", async function (e
 
   const btn = document.getElementById("submitBtn");
   btn.disabled = true;
-  btn.textContent = "Sending RSVP...";
+  btn.textContent = "Sending...";
   status.textContent = "";
 
   const guestName = document.getElementById("guestName").value.trim();
