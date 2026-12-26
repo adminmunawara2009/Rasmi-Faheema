@@ -1,4 +1,5 @@
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwEi_H1cNM4ETfwtAVD4lLtfVW1qNejh9_oHleUT9hWyt1NYhwIYwgonqHVPrkQhYGn/exec";
+
 // Auto-generate 180x180 PNG Apple Touch Icon from icon.svg for iOS Safari
 (function generateAppleTouchIcon() {
   const img = new Image();
@@ -24,43 +25,19 @@ if ("serviceWorker" in navigator) {
   });
 }
 
-/* Fetch and render Wishes Wall from Google Sheet
-async function loadWishes() {
-  const wall = document.getElementById("wishesWall");
-  if (!wall) return;
+// Show or hide Accommodation details based on dropdown selection
+function toggleAccommodation() {
+  const isYes = document.getElementById("accommodation").value === "Yes";
+  const details = document.getElementById("accommodationDetails");
 
-  try {
-    const res = await fetch(SCRIPT_URL);
-    const wishes = await res.json();
+  details.style.display = isYes ? "block" : "none";
 
-    if (!Array.isArray(wishes) || wishes.length === 0) {
-      wall.innerHTML = '<div class="wishes-loading">Be the first to leave your blessings!</div>';
-      return;
-    }
-
-    wall.innerHTML = "";
-    wishes.forEach((item) => {
-      const card = document.createElement("div");
-      card.className = "wish-card";
-
-      const author = document.createElement("div");
-      author.className = "wish-author";
-      author.textContent = item.guestName;
-
-      const text = document.createElement("div");
-      text.className = "wish-text";
-      text.textContent = item.wishes;
-
-      card.appendChild(author);
-      card.appendChild(text);
-      wall.appendChild(card);
-    });
-  } catch (err) {
-    wall.innerHTML = '<div class="wishes-loading">Unable to load wishes right now.</div>';
-  }
+  // Toggle required attribute dynamically
+  document.getElementById("eventCity").required = isYes;
+  document.getElementById("accGuests").required = isYes;
+  document.getElementById("checkIn").required = isYes;
+  document.getElementById("checkOut").required = isYes;
 }
-
-//window.addEventListener("DOMContentLoaded", loadWishes);*/
 
 // Handle RSVP form submission
 document.getElementById("rsvpForm").addEventListener("submit", async function (e) {
@@ -83,13 +60,17 @@ document.getElementById("rsvpForm").addEventListener("submit", async function (e
   status.textContent = "";
 
   const guestName = document.getElementById("guestName").value.trim();
-  const wishes = document.getElementById("wishes").value.trim();
+  const isYes = document.getElementById("accommodation").value === "Yes";
 
   const payload = {
     guestName: guestName,
     eventsAttending: selectedEvents.join(", "),
     totalGuests: document.getElementById("totalGuests").value,
-    wishes: wishes
+    accommodation: isYes ? "Yes" : "No",
+    eventCity: isYes ? document.getElementById("eventCity").value : "",
+    accGuests: isYes ? document.getElementById("accGuests").value : "",
+    checkIn: isYes ? document.getElementById("checkIn").value : "",
+    checkOut: isYes ? document.getElementById("checkOut").value : ""
   };
 
   try {
@@ -101,19 +82,15 @@ document.getElementById("rsvpForm").addEventListener("submit", async function (e
     });
 
     status.style.color = "#547362";
-    status.textContent = "Thank you! Your RSVP and wishes have been saved.";
+    status.textContent = "Thank you! Your RSVP has been saved.";
     document.getElementById("rsvpForm").reset();
-
-    // Refresh the Wishes Wall if a message was included
-    if (wishes) {
-      setTimeout(loadWishes, 1200);
-    }
+    toggleAccommodation(); // Re-hide accommodation fields after reset
   } catch (error) {
     status.style.color = "#c0392b";
     status.textContent = "Network error. Please check your connection and try again.";
   } finally {
     btn.disabled = false;
-    btn.textContent = "Submit RSVP & Wishes";
+    btn.textContent = "Submit RSVP";
   }
 });
 
@@ -218,13 +195,10 @@ function shareOnWhatsApp() {
     "*Reception:* Tue, Jan 12, 2027 at 12:00 PM",
     "Geo Palace Marriage Hall, Pudukkottai",
     "",
-    "Please confirm your presence & share your wishes here:",
+    "Please confirm your presence here:",
     appUrl
   ].join("\n");
 
   const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(message)}`;
   window.open(whatsappUrl, "_blank", "noopener");
 }
-
-
-
